@@ -11,10 +11,10 @@ Therefore i suggest doing the first run with explicitely wrong parameters to get
 
 The acceptable parameters are:
 
-  They indicate the port on which Tool message and intra-communication messages are sent. 
-  If there is more than 1 partition of BroadcastReceiver running, they must be different, and every partition must have a  different broadcastPort_Slaves port.
-  It is suggested to separate them anyways.
-        public int broadcastPortTool, broadcastPort_Slaves;
+Those parameters indicate the port on which Tool message and intra-communication messages are sent. 
+if there is more than 1 partition of BroadcastReceiver running, they must be different, and every partition must have a  different broadcastPort_Slaves port.
+It is suggested to separate them anyways.
+`        public int broadcastPortTool, broadcastPort_Slaves;`
    Enable gui for debugging purpouse, it is the main bottleneck for performance and it should be disabled in production.
         public bool enableGUI;
  List of replicas with their own arguments, check the example at end for syntax of setting Slave argument.
