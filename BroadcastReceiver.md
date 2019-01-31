@@ -15,9 +15,9 @@ The acceptable parameters are:
 > _ If there is more than 1 partition of BroadcastReceiver running, they must be different, and every partition must have a  different broadcastPort_Slaves port._
 > _ It is suggested to separate them anyways._
         public int broadcastPort_Tool, broadcastPort_Slaves;
-> _ Enable gui for debugging purpouse, it is the main bottleneck for performance and it should be disabled in production._
+>  _ Enable gui for debugging purpouse, it is the main bottleneck for performance and it should be disabled in production._
         public bool enableGUI;
-> _List of replicas with their own arguments, check the example at end for syntax of setting Slave argument._
+ _List of replicas with their own arguments, check the example at end for syntax of setting Slave argument._
         public List<Slave> replicatorsList;
 _> If one BroadcastListener is not enough, the load can be partitioned across multiple "master" running toghether and splitting the load. Each muster must be assigned to a different partition number, otherwise their work will overlap generating duplication or messages unaccepted by any master._
 _> Every master have his personal replica-Slave list, all with same partition number of master._
