@@ -13,35 +13,43 @@ The acceptable parameters are:
 
 ***
 
+`        public int broadcastPortTool, broadcastPort_Slaves;`
+
 Those parameters indicate the port on which Tool message and intra-communication messages are sent. 
 if there is more than 1 partition of BroadcastReceiver running, they must be different, and every partition must have a  different broadcastPort_Slaves port.
 It is suggested to separate them anyways.
-`        public int broadcastPortTool, broadcastPort_Slaves;`
 
 
-   Enable gui for debugging purpouse, it is the main bottleneck for performance and it should be disabled in production.
 `         public bool enableGUI;`
 
+   Enable gui for debugging purpouse, it is the main bottleneck for performance and it should be disabled in production.
 
- List of replicas with their own arguments, check the example at end for syntax of setting Slave argument.
+
 `         public List<Slave> replicatorsList;`
 
+ List of replicas with their own arguments, check the example at end for syntax of setting Slave argument.
+
+
+`         public int myPartitionNumber, partitionNumbers_Total;`
 
  If one BroadcastListener is not enough, the load can be partitioned across multiple "master" running toghether and splitting the load. Each muster must be assigned to a different partition number, otherwise their work will overlap generating duplication or messages unaccepted by any master.
 Every master have his personal replica-Slave list, all with same partition number of master.
 Basically every partition must hold exactly 1 master and N slaves.
 myPartitionNumber must be a integer number from 0 to partitionNumbers_Total-1; by default is is the binary value of Mac address (should be unique if not hacked), stored in a integer. 
-`         public int myPartitionNumber, partitionNumbers_Total;`
 
+
+`        public int toolReceiverThreads, slaveReceiverThreads;`
 
  Specify how much thread should be executed for receiving messages in parallel.
  The default suggested value is computed basing of the logical cores of the hosting machine. 
-`        public int toolReceiverThreads, slaveReceiverThreads;`
 
 
- The broadcast address of your local network
 `        public string broadcastAddress;`
 
+ The broadcast address of your local network
+
+
+`        public string logFile, errFile, criticalErrFile, toolMsgFile, slaveMsgFile;`
 
 Those field are for debug, each one of them can be independently null.
 logFile holds general information about thread, buffer, queue, and workload status.
@@ -51,43 +59,49 @@ toolMsgFile holds information about messages from tools, logged either on the re
 slaveMsgFile holds information about intra-communication messages across master and slaves of the same partition.
 In production, for performance reason, it is suggested to keep only the error logs.
 Ideally they will be never used anyway, so they should not impact the service and there is no reason to disable them. 
-`        public string logFile, errFile, criticalErrFile, toolMsgFile, slaveMsgFile;`
 
+
+`         public int slaveNotifyMode_Batch;`
 
 if greater than 0 allow notifying multiple message publishing confirmation to the slaves with a single intra-message.
 the value 0 means the feature is disabledd and there will be a publishing confirm for each message (doubling network load)
 the value 1 makes little sense but is not forbidden, it is functionally equal to feature disabled, with worst performance.
 values greater than 1 are the maximum message publishing confirmed with a single intra-message.
 if the queue rech 0 messages, a batch-confirmation message will be sent regardless to avoid latency in the notification of slaves, just before the publisher will block itself.
-`         public int slaveNotifyMode_Batch;`
 
+
+`        public bool dinamicallyStarted;`
 
 true if this running instance has been executed after his slave-master peers.
 it will announce itself to all peers to dinamically add itself into the partition as a slave.
-`        public bool dinamicallyStarted;`
 
+
+`        public bool logToolMsgOnReceive;`
 
  specify when to log tool messages: when received or when published to kafka.
  to avoid logging at all disable both toolMsgFile and enableGUI.
-`        public bool logToolMsgOnReceive;`
 
+
+`        public bool exclusiveBind;`
 
  Specify if the receiving endpoint for tool and intra-communication broadcast should be exclusively accessed.
  That also mean that only one thread for receiver kind can run.
  It is suggested to use it only if other applications on this machine are reading that broadcast port, but the better choice would be to simply change the port number argument in both tools and this application if possible.
-`        public bool exclusiveBind;`
 
 
- List of kafka hosting nodes. Comma-separated with format "http://Address:Port" or "URI:Port"
 `        public string KafkaNodes;`
 
+ List of kafka hosting nodes. Comma-separated with format "http://Address:Port" or "URI:Port"
 
- The topic in which the tool message should be published.
+
 `        public string KafkaTopic;`
 
+ The topic in which the tool message should be published.
+
+
+`        public bool benchmark;`
 
 Enables test mode and display performance statistics when the program is closed through GUI, requires enableGUI=true.
-`        public bool benchmark;`
 
 
 
